@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNH Manifold Regime Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-label="Manifold">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+        <circle cx="10" cy="12" r="2.5" fill="currentColor"/>
+        <circle cx="22" cy="11" r="2.5" fill="currentColor"/>
+        <circle cx="16" cy="22" r="2.5" fill="currentColor"/>
+        <line x1="10" y1="12" x2="22" y2="11" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+        <line x1="22" y1="11" x2="16" y2="22" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+        <line x1="16" y1="22" x2="10" y2="12" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+      </svg>
+      <div>
+        <h1 class="header-title">UNH Regime Manifold</h1>
+        <p class="header-sub">18D UMAP (13 Market + 2 Correlation TDA + 3 Takens Attractor TDA)</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-stat">
+        <span class="stat-label">Current Price</span>
+        <span class="stat-value" id="current-price">$261.79</span>
+      </div>
+      <div class="header-stat">
+        <span class="stat-label">Signal</span>
+        <span class="stat-value stat-short">SHORT</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <div class="layout">
+    <!-- 3D Canvas -->
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="scene"></canvas>
+      <div class="canvas-controls">
+        <button class="ctrl-btn active" data-color="fwd63" title="Color by 3-Month Return">3M Return</button>
+        <button class="ctrl-btn" data-color="fwd21" title="Color by 1-Month Return">1M Return</button>
+        <button class="ctrl-btn" data-color="dist" title="Color by Homotopy Distance">Distance</button>
+        <button class="ctrl-btn" data-color="vix" title="Color by VIX Level">VIX</button>
+      </div>
+      <div class="canvas-legend" id="legend">
+        <span class="legend-low">-40%</span>
+        <div class="legend-bar"></div>
+        <span class="legend-high">+40%</span>
+      </div>
+      <!-- Tooltip -->
+      <div class="tooltip" id="tooltip" style="display:none;">
+        <div class="tooltip-date" id="tt-date"></div>
+        <div class="tooltip-price" id="tt-price"></div>
+        <div class="tooltip-row"><span>1-Mo Fwd</span><span id="tt-fwd21"></span></div>
+        <div class="tooltip-row"><span>3-Mo Fwd</span><span id="tt-fwd63"></span></div>
+        <div class="tooltip-row"><span>VIX</span><span id="tt-vix"></span></div>
+        <div class="tooltip-row"><span>RSI</span><span id="tt-rsi"></span></div>
+        <div class="tooltip-row"><span>60d Trend</span><span id="tt-trend"></span></div>
+        <div class="tooltip-divider"></div>
+        <div class="tooltip-row"><span>PE H1</span><span id="tt-pe"></span></div>
+        <div class="tooltip-row"><span>L2 Norm</span><span id="tt-l2"></span></div>
+        <div class="tooltip-row"><span>Total H1</span><span id="tt-total"></span></div>
+        <div class="tooltip-row"><span>b0 / b1</span><span id="tt-betti"></span></div>
+        <div class="tooltip-tag" id="tt-tag"></div>
+      </div>
+    </div>
+
+    <!-- Side Panel -->
+    <aside class="panel">
+      <!-- Step-by-step -->
+      <section class="panel-section">
+        <h2 class="section-title">Methodology</h2>
+        <div class="steps">
+          <div class="step active" data-step="1">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <h3>Feature Construction</h3>
+              <p>13 variables spanning local (UNH trend, vol, RSI), global (VIX, NASDAQ), horizontal (peer relative strength), and vertical (supply chain) dimensions.</p>
+            </div>
+          </div>
+          <div class="step" data-step="2">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <h3>Manifold Embedding</h3>
+              <p>UMAP projects the 13D space into 3D while preserving both local neighborhoods and global topology. Each point is a 60-day rolling window.</p>
+            </div>
+          </div>
+          <div class="step" data-step="3">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <h3>Homotopy Matching</h3>
+              <p>Weighted blend of geodesic distance (on manifold) and Euclidean distance (in feature space) finds the 10 closest historical regimes to today.</p>
+            </div>
+          </div>
+          <div class="step" data-step="4">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <h3>Forward Analysis</h3>
+              <p>Track what happened 1, 2, and 3 months after each matched regime to build the probabilistic thesis.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Current regime -->
+      <section class="panel-section">
+        <h2 class="section-title">Current Regime</h2>
+        <div class="regime-grid" id="regime-grid">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- Regime matches -->
+      <section class="panel-section">
+        <h2 class="section-title">Matched Regimes</h2>
+        <div class="match-list" id="match-list">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- TDA Features -->
+      <section class="panel-section">
+        <h2 class="section-title">Topological Features (TDA)</h2>
+        <div class="tda-grid" id="tda-grid">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- Outcome stats -->
+      <section class="panel-section">
+        <h2 class="section-title">Outcome Statistics</h2>
+        <div class="outcome-grid" id="outcome-grid">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- V1 vs V2 vs V3 -->
+      <section class="panel-section">
+        <h2 class="section-title">Model Evolution: V1 → V2 → V3</h2>
+        <div class="comparison-grid-3" id="comparison-grid">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

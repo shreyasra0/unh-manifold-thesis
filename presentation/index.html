@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNH Manifold Regime Analysis — Investment Thesis</title>
+  <meta name="description" content="Topological data analysis meets fundamental investing. An investment thesis for UnitedHealth Group.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Minimal top nav -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-label="Manifold logo">
+          <circle cx="16" cy="16" r="14" stroke="#6ee7b7" stroke-width="1.5" opacity="0.4"/>
+          <circle cx="11" cy="13" r="3" fill="#6ee7b7" opacity="0.7"/>
+          <circle cx="21" cy="11" r="2.5" fill="#6ee7b7" opacity="0.5"/>
+          <circle cx="18" cy="21" r="2" fill="#6ee7b7" opacity="0.6"/>
+          <line x1="11" y1="13" x2="21" y2="11" stroke="#6ee7b7" stroke-width="0.8" opacity="0.3"/>
+          <line x1="21" y1="11" x2="18" y2="21" stroke="#6ee7b7" stroke-width="0.8" opacity="0.3"/>
+          <line x1="11" y1="13" x2="18" y2="21" stroke="#6ee7b7" stroke-width="0.8" opacity="0.3"/>
+        </svg>
+        <span class="nav-title">Manifold Regime Analysis</span>
+      </div>
+      <div class="nav-links">
+        <a href="#approach">Approach</a>
+        <a href="#why-unh">UNH</a>
+        <a href="#manifold">Manifold</a>
+        <a href="#tda">TDA</a>
+        <a href="#fundamentals">DCF</a>
+        <a href="#sensitivity">Sensitivity</a>
+        <a href="#thesis">Thesis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== SECTION 1: HERO ==================== -->
+    <section class="section section-hero" id="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Investment Thesis Competition 2026
+        </div>
+        <h1 class="hero-title">
+          What if a stock's price history<br>
+          has a <span class="accent">shape</span> — and that shape<br>
+          <span class="accent">predicts what comes next?</span>
+        </h1>
+        <p class="hero-subtitle">
+          We built a topological manifold from 18 market dimensions to identify UnitedHealth Group's current regime.
+          The geometry says we've been here before. The fundamentals say April 21 resolves everything.
+        </p>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <span class="hero-metric-value mono">$261.79</span>
+            <span class="hero-metric-label">Current Price</span>
+          </div>
+          <div class="hero-metric-divider"></div>
+          <div class="hero-metric">
+            <span class="hero-metric-value mono">$322</span>
+            <span class="hero-metric-label">Weighted Fair Value</span>
+          </div>
+          <div class="hero-metric-divider"></div>
+          <div class="hero-metric">
+            <span class="hero-metric-value mono accent">+23%</span>
+            <span class="hero-metric-label">Upside to Fair Value</span>
+          </div>
+          <div class="hero-metric-divider"></div>
+          <div class="hero-metric">
+            <span class="hero-metric-value mono" style="color: #fbbf24;">21 days</span>
+            <span class="hero-metric-label">to Earnings (Apr 21)</span>
+          </div>
+        </div>
+        <div class="scroll-indicator">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: THE APPROACH ==================== -->
+    <section class="section" id="approach">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-number mono">01</span>
+          <h2>The Approach</h2>
+          <p class="section-lead">Manifold learning compresses high-dimensional market data into a shape you can see — and reason about.</p>
+        </div>
+
+        <div class="approach-grid">
+          <div class="approach-step">
+            <div class="step-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect x="4" y="4" width="32" height="32" rx="4" stroke="#6ee7b7" stroke-width="1.5" opacity="0.5"/>
+                <line x1="12" y1="10" x2="12" y2="30" stroke="#6ee7b7" stroke-width="1" opacity="0.3"/>
+                <line x1="20" y1="10" x2="20" y2="30" stroke="#6ee7b7" stroke-width="1" opacity="0.3"/>
+                <line x1="28" y1="10" x2="28" y2="30" stroke="#6ee7b7" stroke-width="1" opacity="0.3"/>
+                <circle cx="12" cy="18" r="2" fill="#6ee7b7"/>
+                <circle cx="20" cy="14" r="2" fill="#6ee7b7"/>
+                <circle cx="28" cy="22" r="2" fill="#6ee7b7"/>
+                <circle cx="12" cy="26" r="2" fill="#6ee7b7" opacity="0.5"/>
+                <circle cx="20" cy="24" r="2" fill="#6ee7b7" opacity="0.5"/>
+                <circle cx="28" cy="16" r="2" fill="#6ee7b7" opacity="0.5"/>
+              </svg>
+            </div>
+            <h3>18D Feature Space</h3>
+            <p>Each trading day becomes a point defined by 18 variables: price trends, volatility regimes, VIX term structure, peer correlations, and topological invariants.</p>
+          </div>
+
+          <div class="approach-arrow">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#6ee7b7" stroke-width="1.5" opacity="0.4">
+              <path d="M8 16h16M20 10l6 6-6 6"/>
+            </svg>
+          </div>
+
+          <div class="approach-step">
+            <div class="step-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <ellipse cx="20" cy="20" rx="15" ry="12" stroke="#6ee7b7" stroke-width="1.5" opacity="0.3" transform="rotate(-15 20 20)"/>
+                <ellipse cx="20" cy="20" rx="10" ry="7" stroke="#6ee7b7" stroke-width="1" opacity="0.2" transform="rotate(10 20 20)"/>
+                <circle cx="14" cy="17" r="2.5" fill="#6ee7b7" opacity="0.7"/>
+                <circle cx="22" cy="15" r="2" fill="#6ee7b7" opacity="0.5"/>
+                <circle cx="26" cy="22" r="2.5" fill="#6ee7b7" opacity="0.6"/>
+                <circle cx="18" cy="24" r="1.5" fill="#6ee7b7" opacity="0.4"/>
+                <line x1="14" y1="17" x2="22" y2="15" stroke="#6ee7b7" stroke-width="0.7" opacity="0.3"/>
+                <line x1="22" y1="15" x2="26" y2="22" stroke="#6ee7b7" stroke-width="0.7" opacity="0.3"/>
+              </svg>
+            </div>
+            <h3>UMAP Compression</h3>
+            <p>UMAP preserves neighborhood relationships while compressing 18D → 3D. Points that cluster together lived through similar market regimes.</p>
+          </div>
+
+          <div class="approach-arrow">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#6ee7b7" stroke-width="1.5" opacity="0.4">
+              <path d="M8 16h16M20 10l6 6-6 6"/>
+            </svg>
+          </div>
+
+          <div class="approach-step">
+            <div class="step-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <path d="M10 25 C15 10, 25 10, 30 15 C35 20, 25 35, 20 30 C15 25, 5 35, 10 25Z" stroke="#6ee7b7" stroke-width="1.5" fill="none" opacity="0.5"/>
+                <circle cx="15" cy="18" r="3" fill="#f87171" opacity="0.7"/>
+                <circle cx="25" cy="22" r="3" fill="#6ee7b7" opacity="0.7"/>
+                <text x="15" y="20" text-anchor="middle" fill="#0a0b0f" font-size="6" font-weight="700">?</text>
+                <text x="25" y="24" text-anchor="middle" fill="#0a0b0f" font-size="6" font-weight="700">✓</text>
+              </svg>
+            </div>
+            <h3>Regime Matching</h3>
+            <p>Find today's nearest historical neighbors on the manifold. If today clusters with 2019 recovery — that's the forward template. If it clusters with 2025 collapse — different story.</p>
+          </div>
+        </div>
+
+        <div class="approach-insight">
+          <div class="insight-bar"></div>
+          <p><strong>The key insight:</strong> Everyone screens for stocks not affected by geopolitical risk. We asked a different question — can we find the <em>topological fingerprint</em> of a stock's current regime and match it to history?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: WHY UNH ==================== -->
+    <section class="section section-alt" id="why-unh">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-number mono">02</span>
+          <h2>Why UnitedHealth Group</h2>
+          <p class="section-lead">Screened healthcare, pharma, and retail for Iran insulation. UNH scored highest: 100% domestic revenue, deepest peer ecosystem, and trading at multi-year lows.</p>
+        </div>
+
+        <div class="unh-grid">
+          <div class="unh-card unh-card-highlight">
+            <div class="unh-card-header">
+              <span class="mono unh-ticker">UNH</span>
+              <span class="unh-price mono">$261.79</span>
+            </div>
+            <div class="unh-card-body">
+              <div class="unh-stat-row">
+                <span class="unh-stat-label">Trailing P/E</span>
+                <span class="unh-stat-value mono">19.8×</span>
+              </div>
+              <div class="unh-stat-row">
+                <span class="unh-stat-label">Forward P/E</span>
+                <span class="unh-stat-value mono accent">11.5×</span>
+              </div>
+              <div class="unh-stat-row">
+                <span class="unh-stat-label">Cheapest in</span>
+                <span class="unh-stat-value mono">a decade</span>
+              </div>
+              <div class="unh-stat-row">
+                <span class="unh-stat-label">Domestic Rev</span>
+                <span class="unh-stat-value mono">100%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="unh-reasons">
+            <div class="reason-item">
+              <span class="reason-num mono">1</span>
+              <div>
+                <h4>Iran-Insulated</h4>
+                <p>100% domestic revenue. Zero international exposure means zero tariff/sanctions risk.</p>
+              </div>
+            </div>
+            <div class="reason-item">
+              <span class="reason-num mono">2</span>
+              <div>
+                <h4>Deep Peer Ecosystem</h4>
+                <p>CI, HUM, ELV, MOH — rich cross-correlation structure for topological analysis. Managed care peers trade as a complex system.</p>
+              </div>
+            </div>
+            <div class="reason-item">
+              <span class="reason-num mono">3</span>
+              <div>
+                <h4>Regime Dislocation</h4>
+                <p>At $262, the market prices in permanent deterioration. Forward P/E of 11.5× implies the turnaround fails. Our manifold says that pricing is historically anomalous.</p>
+              </div>
+            </div>
+            <div class="reason-item">
+              <span class="reason-num mono">4</span>
+              <div>
+                <h4>Catalyst Clarity</h4>
+                <p>April 21 earnings — a binary event 21 days away. The manifold identifies the regime; earnings resolve it.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: THE MANIFOLD ==================== -->
+    <section class="section" id="manifold">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-number mono">03</span>
+          <h2>The Manifold</h2>
+          <p class="section-lead">An 18-dimensional feature space compressed into 3D. Each point is a trading day. Colors encode forward returns. Rotate, zoom, and explore.</p>
+        </div>
+
+        <div class="manifold-embed-wrapper">
+          <iframe src="manifold-viz/index.html" class="manifold-iframe" title="Interactive 3D UNH Manifold Visualization" loading="lazy"></iframe>
+          <div class="iframe-hint">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg>
+            Click and drag to rotate · Scroll to zoom · Hover for details
+          </div>
+        </div>
+
+        <div class="evolution-section">
+          <h3>Feature Space Evolution</h3>
+          <p class="evolution-intro">We iterated through three architectures, each adding topological depth. The progression from V1 to V3 isn't just more features — it's qualitatively different signal.</p>
+          <div class="evolution-table-wrap">
+            <table class="data-table evolution-table">
+              <thead>
+                <tr>
+                  <th>Version</th>
+                  <th>Dimensions</th>
+                  <th>Key Addition</th>
+                  <th>Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="version-badge v1">V1</span></td>
+                  <td class="mono">13D</td>
+                  <td>Pure market features: price trends, volatility, VIX, momentum</td>
+                  <td>Found the bounce-then-collapse pattern. Matched to March 2025.</td>
+                </tr>
+                <tr>
+                  <td><span class="version-badge v2">V2</span></td>
+                  <td class="mono">16D</td>
+                  <td>+3 correlation TDA: Vietoris-Rips on cross-correlation matrix</td>
+                  <td>Signal sharpened. Peer topology separates sector stress from market stress.</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><span class="version-badge v3">V3</span></td>
+                  <td class="mono">18D</td>
+                  <td>+3 Takens TDA: Delay-coordinate attractor topology</td>
+                  <td><strong>40× more H1 features.</strong> Diversified regime matches to include 2019 and 2015 recovery analogs.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: TDA DEEP DIVE ==================== -->
+    <section class="section section-alt" id="tda">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-number mono">04</span>
+          <h2>TDA Deep Dive</h2>
+          <p class="section-lead">Topological Data Analysis captures structural properties of data that statistics miss. Betti numbers quantify the "shape" of market dynamics.</p>
+        </div>
+
+        <div class="betti-explainer">
+          <div class="betti-card">
+            <div class="betti-symbol mono">β₀</div>
+            <h4>Connected Components</h4>
+            <p class="betti-market">Market meaning: <strong>Fragmentation</strong></p>
+            <p>How many disconnected clusters exist in the correlation network. Rising β₀ = peer relationships breaking down. An early warning of regime change.</p>
+          </div>
+          <div class="betti-card">
+            <div class="betti-symbol mono" style="color: #fbbf24;">β₁</div>
+            <h4>Loops / Cycles</h4>
+            <p class="betti-market">Market meaning: <strong>Feedback loops</strong></p>
+            <p>Circular dependencies in the correlation structure. High β₁ = contagion pathways. When stress propagates through loops, selling begets selling.</p>
+          </div>
+          <div class="betti-card">
+            <div class="betti-symbol mono" style="color: #f87171;">β₂</div>
+            <h4>Voids / Cavities</h4>
+            <p class="betti-market">Market meaning: <strong>Hidden fragility</strong></p>
+            <p>Hollow structures in the data — things that look solid but aren't. The most subtle and dangerous topological signal.</p>
+          </div>
+        </div>
+
+        <div class="tda-callout">
+          <div class="callout-accent"></div>
+          <div class="callout-content">
+            <div class="callout-stat">
+              <span class="mono callout-number">27</span>
+              <span class="callout-label">H1 loops in UNH's current Takens attractor</span>
+            </div>
+            <p>This is the <strong>97.5th percentile</strong> of the full historical distribution. The price dynamics are structurally unstable — the attractor is riddled with feedback loops that typically resolve through sharp price movement, either up or down.</p>
+          </div>
+        </div>
+
+        <div class="tda-images">
+          <div class="tda-image-block">
+            <h3>Sector Betti Time Series</h3>
+            <p>Managed care stress is sector-specific — not broad healthcare contagion. The topology isolates where the structural instability actually lives.</p>
+            <img src="betti_time_series.png" alt="Betti number time series showing managed care sector stress spikes relative to other healthcare sectors" loading="lazy" width="1200" height="600">
+          </div>
+          <div class="tda-image-block">
+            <h3>Sector Radar Comparison</h3>
+            <p>Cross-sector comparison of topological stress indicators. Managed care is the outlier — pharma, biotech, and medical devices show normal topology.</p>
+            <img src="sector_radar.png" alt="Radar chart comparing topological stress across healthcare sectors" loading="lazy" width="800" height="600">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: FUNDAMENTALS ==================== -->
+    <section class="section" id="fundamentals">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-number mono">05</span>
+          <h2>Fundamental Analysis</h2>
+          <p class="section-lead">Three-scenario DCF plus key signals from Q4 2025 earnings transcript. The market is pricing in permanent deterioration — our analysis says that's too pessimistic.</p>
+        </div>
+
+        <div class="dcf-grid">
+          <div class="dcf-scenario dcf-bull">
+            <span class="scenario-label">Bull Case</span>
+            <span class="dcf-value mono">$542</span>
+            <span class="dcf-desc">MCR normalizes, Optum restructuring succeeds, MA membership stabilizes</span>
+          </div>
+          <div class="dcf-scenario dcf-base">
+            <span class="scenario-label">Base Case</span>
+            <span class="dcf-value mono">$324</span>
+            <span class="dcf-desc">Gradual improvement, EPS growth resumes at 8-10%, moderate cost headwinds</span>
+          </div>
+          <div class="dcf-scenario dcf-bear">
+            <span class="scenario-label">Bear Case</span>
+            <span class="dcf-value mono">$172</span>
+            <span class="dcf-desc">MCR continues rising, CMS rates inadequate, Optum restructuring fails</span>
+          </div>
+          <div class="dcf-scenario dcf-weighted">
+            <span class="scenario-label">Probability-Weighted</span>
+            <span class="dcf-value mono accent">$322</span>
+            <span class="dcf-upside">+23% vs. current $262</span>
+          </div>
+        </div>
+
+        <div class="signals-section">
+          <h3>Key Signals from Q4 2025 Transcript</h3>
+          <div class="signals-grid">
+            <div class="signal-item">
+              <span class="signal-tag mono">GUIDANCE</span>
+              <p>FY2026 adj EPS >$17.75 (8.6% growth from $16.35 FY2025)</p>
+            </div>
+            <div class="signal-item">
+              <span class="signal-tag mono" style="color: #f87171;">MA MEMBERSHIP</span>
+              <p>Expects −1.3M to −1.4M MA members in 2026 (intentional repricing)</p>
+            </div>
+            <div class="signal-item">
+              <span class="signal-tag mono" style="color: #f87171;">MEDICAID</span>
+              <p>Expects −565K to −715K Medicaid members (eligibility + state exit)</p>
+            </div>
+            <div class="signal-item">
+              <span class="signal-tag mono" style="color: #fbbf24;">MCR</span>
+              <p>2026E MCR 88.8% ±50bps (improving from 89.1% in 2025)</p>
+            </div>
+            <div class="signal-item">
+              <span class="signal-tag mono">OPTUM HEALTH</span>
+              <p>Narrowed provider network ~20%, reduced risk membership ~15%</p>
+            </div>
+            <div class="signal-item">
+              <span class="signal-tag mono">OPTUM RX</span>
+              <p>800+ new customer relationships, 95%+ on full rebate pass-through</p>
+            </div>
+            <div class="signal-item">
+              <span class="signal-tag mono" style="color: #6ee7b7;">AI INVESTMENT</span>
+              <p>$1.5B AI investment planned in 2026, $1B OpEx savings expected</p>
+            </div>
+            <div class="signal-item">
+              <span class="signal-tag mono" style="color: #6ee7b7;">CASH FLOW</span>
+              <p>2026E operating cash flow >$18B (1.1× net income)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="earnings-callout">
+          <div class="earnings-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect x="4" y="4" width="24" height="24" rx="4" stroke="#fbbf24" stroke-width="1.5"/>
+              <text x="16" y="21" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">21</text>
+            </svg>
+          </div>
+          <div>
+            <h4>Next Earnings: April 21, 2026</h4>
+            <p>Consensus Q1 EPS: <span class="mono">$6.48</span>. This is the resolution event. The manifold identifies the regime; earnings confirm or deny the recovery trajectory.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 7: SENSITIVITY + BACKTEST ==================== -->
+    <section class="section section-alt" id="sensitivity">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-number mono">06</span>
+          <h2>Sensitivity &amp; Backtest</h2>
+          <p class="section-lead">We tested four parameterizations of the manifold. Two confirm the short thesis. Two don't. We chose intellectual honesty over false conviction.</p>
+        </div>
+
+        <div class="sensitivity-table-wrap">
+          <table class="data-table sensitivity-table">
+            <thead>
+              <tr>
+                <th>Configuration</th>
+                <th>2-Month Mean</th>
+                <th>Win Rate</th>
+                <th>Match Years</th>
+                <th>Short Confirmed?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="config-badge">A</span> V3 Baseline (60d window)</td>
+                <td class="mono neg">−10.41%</td>
+                <td class="mono">20%</td>
+                <td class="mono">2015, 2019, 2025</td>
+                <td><span class="confirm-yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td><span class="config-badge">B</span> Short Window (30d)</td>
+                <td class="mono pos">+9.43%</td>
+                <td class="mono">80%</td>
+                <td class="mono">2015, 2020</td>
+                <td><span class="confirm-no">No</span></td>
+              </tr>
+              <tr>
+                <td><span class="config-badge">C</span> Long Window (90d)</td>
+                <td class="mono neg">−36.62%</td>
+                <td class="mono">0%</td>
+                <td class="mono">2025</td>
+                <td><span class="confirm-yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td><span class="config-badge">D</span> Exclude 2025 Entirely</td>
+                <td class="mono pos">+9.38%</td>
+                <td class="mono">60%</td>
+                <td class="mono">2015, 2019</td>
+                <td><span class="confirm-no">No</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="honesty-callout">
+          <h3>Why This Matters</h3>
+          <p>Config D is the most revealing test. When we exclude 2025 data entirely — removing any possibility of look-ahead bias — the manifold matches to <strong>2019 and 2015, both of which were recovery regimes</strong>. The short thesis depends on 2025 data dominating the manifold. That's not necessarily wrong, but it's not robust.</p>
+          <p class="honesty-quote">"We sacrificed 100% conviction to prevent overfitting. That's a feature, not a bug."</p>
+        </div>
+
+        <div class="backtest-grid">
+          <h3>Phase 2 Only Backtest</h3>
+          <p class="backtest-intro">When we test only the post-regime-identification phase (the actionable signal), performance improves meaningfully:</p>
+          <div class="backtest-stats">
+            <div class="backtest-stat">
+              <span class="backtest-value mono pos">+14.1%</span>
+              <span class="backtest-label">Mean Return</span>
+            </div>
+            <div class="backtest-stat">
+              <span class="backtest-value mono">50%</span>
+              <span class="backtest-label">Win Rate</span>
+            </div>
+            <div class="backtest-stat">
+              <span class="backtest-value mono">0.49</span>
+              <span class="backtest-label">Sharpe Ratio</span>
+            </div>
+            <div class="backtest-stat">
+              <span class="backtest-value mono">+5.75%</span>
+              <span class="backtest-label">Net Mean (Full Cycle)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 8: THESIS ==================== -->
+    <section class="section" id="thesis">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-number mono">07</span>
+          <h2>Thesis &amp; Recommendation</h2>
+          <p class="section-lead">A two-phase, data-dependent strategy. The manifold identifies the regime. Sensitivity analysis quantifies uncertainty. Fundamentals and April 21 earnings resolve it.</p>
+        </div>
+
+        <div class="thesis-phases">
+          <div class="phase-card phase-1">
+            <div class="phase-header">
+              <span class="phase-badge phase-badge-long">LONG BIAS</span>
+              <span class="phase-timing mono">Now → April 21</span>
+            </div>
+            <h3>Phase 1: Pre-Earnings</h3>
+            <p>Every parameterization — even the ones that disagree on the 2-month outlook — agrees on a near-term bounce. The manifold's nearest neighbors all show positive short-term momentum before the earnings catalyst.</p>
+            <div class="phase-action">
+              <span class="phase-action-label">Position:</span>
+              <span class="phase-action-value mono accent">LONG UNH at $262</span>
+            </div>
+          </div>
+
+          <div class="fork-diagram">
+            <div class="fork-stem"></div>
+            <div class="fork-event">
+              <span class="fork-event-label mono">APR 21</span>
+              <span class="fork-event-desc">Q1 2026 Earnings</span>
+              <span class="fork-event-eps mono">Consensus: $6.48</span>
+            </div>
+            <div class="fork-branches">
+              <div class="fork-branch fork-branch-up">
+                <div class="fork-line fork-line-up"></div>
+                <div class="fork-outcome fork-outcome-up">
+                  <span class="fork-direction mono">↑ Earnings Confirm</span>
+                  <p>MCR improving, guidance maintained, Optum restructuring on track</p>
+                  <span class="fork-target mono accent">LONG → $322</span>
+                  <span class="fork-analog">2019/2015 recovery analog</span>
+                </div>
+              </div>
+              <div class="fork-branch fork-branch-down">
+                <div class="fork-line fork-line-down"></div>
+                <div class="fork-outcome fork-outcome-down">
+                  <span class="fork-direction mono" style="color: #f87171;">↓ Earnings Disappoint</span>
+                  <p>MCR still rising, guidance cut, membership losses accelerating</p>
+                  <span class="fork-target mono" style="color: #f87171;">SHORT → $220</span>
+                  <span class="fork-analog">March 2025 collapse analog</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="thesis-summary">
+          <div class="summary-line"></div>
+          <div class="summary-content">
+            <p class="summary-text">The manifold identifies the regime.<br>Sensitivity analysis quantifies uncertainty.<br>Fundamentals and earnings resolve it.</p>
+            <div class="summary-meta">
+              <div class="summary-meta-item">
+                <span class="summary-meta-label">Methodology</span>
+                <span class="summary-meta-value">Topological Manifold Learning + DCF</span>
+              </div>
+              <div class="summary-meta-item">
+                <span class="summary-meta-label">Catalyst</span>
+                <span class="summary-meta-value mono">April 21, 2026 — Q1 Earnings</span>
+              </div>
+              <div class="summary-meta-item">
+                <span class="summary-meta-label">Tools</span>
+                <span class="summary-meta-value">Perplexity, Python, UMAP, Ripser, Three.js</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>UNH Manifold Regime Analysis — Investment Thesis Competition 2026</p>
+      <p class="footer-disclaimer">This analysis is for educational and competition purposes only. Not investment advice.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

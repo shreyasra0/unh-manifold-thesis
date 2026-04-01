@@ -1,0 +1,74 @@
+{
+  "dcf": {
+    "bull": 542.0,
+    "base": 324.0,
+    "bear": 172.0,
+    "weighted": 322.0,
+    "upside_pct": 23.0
+  },
+  "earnings_next": "2026-04-21",
+  "consensus_eps_q1": 6.48,
+  "fwd_pe": 11.5,
+  "trailing_pe": 19.8,
+  "key_risks": [
+    "April 21 earnings \u2014 21 days away",
+    "MCR trend: 10% medical cost growth",
+    "CMS 2027 rate decision",
+    "DOJ antitrust investigation",
+    "Optum Health restructuring execution"
+  ],
+  "signals": [
+    [
+      "GUIDANCE",
+      "FY2026 adj EPS >$17.75 (8.6% growth from $16.35 FY2025)"
+    ],
+    [
+      "MA MEMBERSHIP",
+      "Expects -1.3M to -1.4M MA members in 2026 (intentional repricing)"
+    ],
+    [
+      "MEDICAID",
+      "Expects -565K to -715K Medicaid members (eligibility + state exit)"
+    ],
+    [
+      "COMMERCIAL",
+      "Total membership contraction of 2.3M-2.8M across all UHC"
+    ],
+    [
+      "MCR",
+      "2026E MCR 88.8% \u00b150bps (improving from 89.1% in 2025)"
+    ],
+    [
+      "MEDICARE TREND",
+      "2026 medical cost trend expectation: 10% (elevated)"
+    ],
+    [
+      "OPTUM HEALTH",
+      "Narrowed provider network ~20%, reduced risk membership ~15%"
+    ],
+    [
+      "OPTUM RX",
+      "800+ new customer relationships, 95%+ on full rebate pass-through"
+    ],
+    [
+      "AI INVESTMENT",
+      "$1.5B AI investment planned in 2026, $1B OpEx savings expected"
+    ],
+    [
+      "CASH FLOW",
+      "2026E operating cash flow >$18B (1.1x net income)"
+    ],
+    [
+      "LEVERAGE",
+      "Target 40% debt-to-capital by year-end 2026"
+    ],
+    [
+      "CMS RATES",
+      "2027 Advance Notice 'doesn't reflect reality' \u2014 lobbying for higher rates"
+    ],
+    [
+      "NEXT EARNINGS",
+      "Q1 2026 reports April 21, 2026 \u2014 21 DAYS FROM NOW"
+    ]
+  ]
+}

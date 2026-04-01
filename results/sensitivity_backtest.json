@@ -1,0 +1,47 @@
+{
+  "sensitivity": {
+    "A: V3 Baseline (60d window)": {
+      "mean_2m": -10.41,
+      "wr_2m": 20.0,
+      "match_years": [
+        2015,
+        2019,
+        2025
+      ],
+      "short_confirmed": "True"
+    },
+    "B: Short Window (30d)": {
+      "mean_2m": 9.43,
+      "wr_2m": 80.0,
+      "match_years": [
+        2015,
+        2020
+      ],
+      "short_confirmed": "False"
+    },
+    "C: Long Window (90d)": {
+      "mean_2m": -36.62,
+      "wr_2m": 0.0,
+      "match_years": [
+        2025
+      ],
+      "short_confirmed": "True"
+    },
+    "D: Exclude 2025 Entirely": {
+      "mean_2m": 9.38,
+      "wr_2m": 60.0,
+      "match_years": [
+        2015,
+        2019
+      ],
+      "short_confirmed": "False"
+    }
+  },
+  "backtest": {
+    "phase1_mean": -8.35,
+    "phase2_mean": 14.1,
+    "net_mean": 5.75,
+    "net_winrate": 50.0,
+    "sharpe": 0.22
+  }
+}
